@@ -1,0 +1,64 @@
+table TeamRisk
+
+	column Department
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Location
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Location
+
+	column Headcount
+		dataType: int64
+		formatString: #,##0
+		summarizeBy: none
+		sourceColumn: Headcount
+
+	column AvgRiskScore
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: AvgRiskScore
+
+	column ExpectedLeavers12M
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: ExpectedLeavers12M
+
+	column AvgOvertimeHrs6M
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: AvgOvertimeHrs6M
+
+	column AvgTenureYears
+		dataType: double
+		formatString: #,##0.0
+		summarizeBy: none
+		sourceColumn: AvgTenureYears
+
+	column RiskBand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: RiskBand
+
+	column Team
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Team
+
+	partition TeamRisk = m
+		mode: import
+		source =
+				let
+					// Read the CSV export from the data folder parameter
+					#"Read CSV file" = Csv.Document(File.Contents(DataFolder & "attrition_team_risk.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					#"Promoted header row" = Table.PromoteHeaders(#"Read CSV file", [PromoteAllScalars = true]),
+					// Empty cells become nulls so date and number conversion succeeds
+					#"Replaced blanks with null" = Table.ReplaceValue(#"Promoted header row", "", null, Replacer.ReplaceValue, Table.ColumnNames(#"Promoted header row")),
+					#"Set column types" = Table.TransformColumnTypes(#"Replaced blanks with null", {{"Department", type text}, {"Location", type text}, {"Headcount", Int64.Type}, {"AvgRiskScore", type number}, {"ExpectedLeavers12M", type number}, {"AvgOvertimeHrs6M", type number}, {"AvgTenureYears", type number}, {"RiskBand", type text}, {"Team", type text}}, "en-US")
+				in
+					#"Set column types"

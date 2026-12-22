@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Contoso Attrition Risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5070352a-ebb9-441e-9e18-b84f91ff9ca3"
+  }
+}

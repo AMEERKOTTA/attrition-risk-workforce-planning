@@ -1,0 +1,2 @@
+/// Folder holding the CSV files. Must end with a backslash.
+expression DataFolder = "C:\attrition-risk-workforce-planning-main\powerbi\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]

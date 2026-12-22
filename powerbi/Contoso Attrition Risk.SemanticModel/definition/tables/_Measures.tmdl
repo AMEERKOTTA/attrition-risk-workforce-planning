@@ -1,0 +1,101 @@
+table _Measures
+
+	/// Sum of predicted resignation probabilities across teams, next 12 months
+	measure 'Expected Leavers 12M (Model)' = SUM ( TeamRisk[ExpectedLeavers12M] )
+		formatString: #,##0
+		displayFolder: Attrition Risk
+
+	/// Headcount covered by the team-level risk model
+	measure 'Team Headcount' = SUM ( TeamRisk[Headcount] )
+		formatString: #,##0
+		displayFolder: Attrition Risk
+
+	/// Headcount-weighted average predicted chance of resigning in 12 months
+	measure 'Team Risk Score' = DIVIDE ( SUMX ( TeamRisk, TeamRisk[Headcount] * TeamRisk[AvgRiskScore] ), [Team Headcount] )
+		formatString: 0.0%
+		displayFolder: Attrition Risk
+
+	/// Teams in the top 20% of risk
+	measure 'High-Risk Teams' = CALCULATE ( COUNTROWS ( TeamRisk ), TeamRisk[RiskBand] = "High" )
+		formatString: #,##0
+		displayFolder: Attrition Risk
+
+	/// Average monthly overtime hours per person, last 6 months
+	measure 'Team Avg Overtime (Hrs)' = DIVIDE ( SUMX ( TeamRisk, TeamRisk[Headcount] * TeamRisk[AvgOvertimeHrs6M] ), [Team Headcount] )
+		formatString: 0.0
+		displayFolder: Attrition Risk
+
+	/// Change in the odds of resigning linked to each factor
+	measure 'Driver Effect %' = AVERAGE ( RiskDrivers[OddsRatio] ) - 1
+		formatString: +0%;-0%;0%
+		displayFolder: Attrition Risk
+
+	/// Actual or projected headcount at month end
+	measure 'Forecast Headcount' = SUM ( WorkforceForecast[Headcount] )
+		formatString: #,##0
+		displayFolder: Workforce Plan
+
+	/// Projected headcount at end 2027 if current hiring and attrition continue
+	measure 'Headcount Dec 2027 (Base)' = CALCULATE ( SUM ( WorkforceForecast[Headcount] ), WorkforceForecast[Scenario] = "Base", WorkforceForecast[MonthEnd] = DATE ( 2027, 12, 31 ) )
+		formatString: #,##0
+		displayFolder: Workforce Plan
+
+	/// Projected headcount at end 2027 if attrition falls by a quarter
+	measure 'Headcount Dec 2027 (Retention Plan)' = CALCULATE ( SUM ( WorkforceForecast[Headcount] ), WorkforceForecast[Scenario] = "Retention plan", WorkforceForecast[MonthEnd] = DATE ( 2027, 12, 31 ) )
+		formatString: #,##0
+		displayFolder: Workforce Plan
+
+	/// Odds ratio for the factor: above 1 raises risk, below 1 lowers it
+	measure 'Driver Odds Ratio' = AVERAGE ( RiskDrivers[OddsRatio] )
+		formatString: 0.00
+		displayFolder: Attrition Risk
+
+	/// Projected headcount at end 2027 if hiring halves
+	measure 'Headcount Dec 2027 (Hiring Freeze)' = CALCULATE ( SUM ( WorkforceForecast[Headcount] ), WorkforceForecast[Scenario] = "Hiring freeze", WorkforceForecast[MonthEnd] = DATE ( 2027, 12, 31 ) )
+		formatString: #,##0
+		displayFolder: Workforce Plan
+
+	/// Projected headcount at end 2027 for the scenario in context
+	measure 'Headcount at Dec 2027' = CALCULATE ( SUM ( WorkforceForecast[Headcount] ), WorkforceForecast[MonthEnd] = DATE ( 2027, 12, 31 ) )
+		formatString: #,##0
+		displayFolder: Workforce Plan
+
+	/// Actual headcount at the start of the forecast
+	measure 'Start Headcount (Nov 2026)' = CALCULATE ( SUM ( WorkforceForecast[Headcount] ), WorkforceForecast[Scenario] = "Actual", WorkforceForecast[MonthEnd] = DATE ( 2026, 11, 30 ) )
+		formatString: #,##0
+		displayFolder: Workforce Plan
+
+	/// Extra people at end 2027 from cutting attrition by a quarter
+	measure 'Retention Plan Gain' = [Headcount Dec 2027 (Retention Plan)] - [Headcount Dec 2027 (Base)]
+		formatString: +#,##0;-#,##0
+		displayFolder: Workforce Plan
+
+	/// Average hires per month
+	measure 'Avg Monthly Hires' = AVERAGE ( WorkforceForecast[Hires] )
+		formatString: 0.0
+		displayFolder: Workforce Plan
+
+	/// Average leavers per month
+	measure 'Avg Monthly Leavers' = AVERAGE ( WorkforceForecast[Leavers] )
+		formatString: 0.0
+		displayFolder: Workforce Plan
+
+	/// Model discrimination on the unseen test year
+	measure 'Model ROC AUC' = MAX ( ModelCard[ROC_AUC] )
+		formatString: 0.00
+		displayFolder: Model
+
+	/// Share of actual resignations found in the top 20% of predicted risk
+	measure 'Top 20% Capture' = MAX ( ModelCard[Top20PctCapture] )
+		formatString: 0%
+		displayFolder: Model
+
+	column Value
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Value", BLANK () )

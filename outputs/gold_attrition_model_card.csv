@@ -1,0 +1,2 @@
+Model,TrainedOn,TestedOn,ROC_AUC,AveragePrecision,Top20PctCapture,ExcludedFeatures,PublishedLevel,AsOfDate
+Logistic regression (12-month resignation),"Reference dates 2023-11-30, 2024-11-30, 2025-11-30",Reference date 2025-11-30 (before refit),0.594,0.16,0.323,"Gender, nationality","Department x location, minimum 5 people",2026-11-30
