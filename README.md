@@ -118,7 +118,7 @@ The report follows the Contoso brand theme, with a synced filter pane (departmen
 You only need **Power BI Desktop**, which is free.
 
 1. **Download the project:** click the green **Code** button → **Download ZIP**.
-2. **Extract** the ZIP to `C:\`, so you have `C:\attrition-risk-workforce-planning-main\`.
+2. **Extract** the ZIP first (right-click → **Extract All**). Don't double-click the `.pbip` while it is still inside the ZIP: Windows copies only that one file to a temp folder, and Power BI reports `definition.pbir` as missing. Extract to `C:\`, so you have `C:\attrition-risk-workforce-planning-main\`.
 3. **Install Power BI Desktop** from the Microsoft Store if you don't have it.
 4. **Turn on project files:** go to **File → Options and settings → Options → Preview features**, tick **Power BI Project (.pbip) save option** and **Store reports using enhanced metadata format (PBIR)**, then restart.
 5. **Open** `C:\attrition-risk-workforce-planning-main\powerbi\Contoso Attrition Risk.pbip`.
