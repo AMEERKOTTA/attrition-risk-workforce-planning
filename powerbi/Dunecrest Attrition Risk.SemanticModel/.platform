@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Dunecrest Attrition Risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dcdd4f24-0d17-4a80-8a6b-5f6effc444b0"
+  }
+}

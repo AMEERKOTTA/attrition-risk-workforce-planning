@@ -1,10 +1,10 @@
 # Attrition Risk & Workforce Planning
 
-**Which teams are most likely to lose people in the next 12 months, and what will headcount look like at the end of 2027?** This project answers both for Contoso Group, a fictional UAE company with about 1,450 employees. It combines a transparent resignation-risk model with a scenario-based headcount forecast, both delivered in Power BI for HR business partners.
+**Which teams are most likely to lose people in the next 12 months, and what will headcount look like at the end of 2027?** This project answers both for Dunecrest Transport, a fictional UAE transport and logistics operator with about 1,450 employees. It combines a transparent resignation-risk model with a scenario-based headcount forecast, both delivered in Power BI for HR business partners.
 
 ![Headcount forecast](docs/images/forecast.png)
 
-> All data is synthetic, and Contoso is a fictional company. The model runs on the gold layer of the [HR Data Platform on Microsoft Fabric](https://github.com/AMEERKOTTA/hr-data-platform-microsoft-fabric). A CSV export of that layer is included, so you can run everything here without Fabric.
+> All data is synthetic and Dunecrest Transport is a fictional company. The model runs on the gold layer of the [HR Data Platform on Microsoft Fabric](https://github.com/AMEERKOTTA/hr-data-platform-microsoft-fabric). A CSV export of that layer is included, so you can run everything here without Fabric.
 
 ---
 
@@ -22,7 +22,7 @@
 
 ## 1. Business problem
 
-Contoso loses about **18% of its workforce a year**, mostly in shift-based maintenance and field teams, while the business needs headcount to keep growing. HR finds out about resignations when they happen, which is too late. Leadership wants two things:
+Dunecrest loses about **18% of its workforce a year**, mostly in its shift-based fleet maintenance and fleet operations teams, while the business needs headcount to keep growing. HR finds out about resignations when they happen, which is too late. Leadership wants two things:
 
 - **Where to act:** which teams to focus retention effort on now.
 - **What's coming:** a headcount outlook to the end of 2027 under different decisions.
@@ -80,19 +80,19 @@ A **stock-and-flow** model: *next month = this month + hires − leavers*. Its i
 | Measure (unseen 2025 year) | Value |
 |---|---:|
 | ROC AUC | 0.59 |
-| Share of actual resignations in the top 20% of predicted risk | **32%** (1.6 times better than random) |
+| Share of actual resignations in the top 20% of predicted risk | **34%** (1.7 times better than random) |
 
 That is useful for **deciding which teams to focus on**, and not good enough to make decisions about individuals. That's why results are published at team level only.
 
 ### What drives resignation risk
 ![Risk drivers](docs/images/drivers.png)
 
-Being in the **first year of service** raises the odds of resigning by about 27%. **Equipment Maintenance** carries the highest department risk. Higher salary bands, longer tenure and better performance ratings all lower the risk.
+Being in the **first year of service** raises the odds of resigning by about 27%. **Fleet Maintenance** carries the highest department risk. Higher salary bands, longer tenure and better performance ratings all lower the risk.
 
 ### Where to act first
 ![Highest-risk teams](docs/images/team_risk.png)
 
-Across 59 teams the model expects about **159 resignations** in the next 12 months. **11 teams** are flagged high risk, led by Equipment Maintenance, where average overtime is about **18 hours a month**, compared with 3 to 6 hours in office roles.
+Across 59 teams the model expects about **159 resignations** in the next 12 months. **13 teams** are flagged high risk, led by Fleet Maintenance, where average overtime is about **18 hours a month**, compared with 4 to 5 hours in office roles.
 
 ### What it means for 2027
 | Scenario | Headcount Dec 2027 |
@@ -111,7 +111,7 @@ The retention plan is worth about **71 extra people** by the end of 2027 without
 | Drivers & Model | Every driver's effect on the odds of resigning, the model card (training, testing, excluded features, publishing rules) and how to read it |
 | Workforce Plan | Actual headcount to Nov 2026, the three scenarios to Dec 2027, the end-2027 comparison and the scenario assumptions |
 
-The report follows the Contoso brand theme, with a synced filter pane (department, location, risk band, scenario) and page navigation.
+The report follows the Dunecrest brand theme, with a synced filter pane (department, location, risk band, scenario) and page navigation.
 
 ## 6. How to open the dashboard
 
@@ -121,7 +121,7 @@ You only need **Power BI Desktop**, which is free.
 2. **Extract** the ZIP first (right-click → **Extract All**). Don't double-click the `.pbip` while it is still inside the ZIP: Windows copies only that one file to a temp folder, and Power BI reports `definition.pbir` as missing. Extract to `C:\`, so you have `C:\attrition-risk-workforce-planning-main\`.
 3. **Install Power BI Desktop** from the Microsoft Store if you don't have it.
 4. **Turn on project files:** go to **File → Options and settings → Options → Preview features**, tick **Power BI Project (.pbip) save option** and **Store reports using enhanced metadata format (PBIR)**, then restart.
-5. **Open** `C:\attrition-risk-workforce-planning-main\powerbi\Contoso Attrition Risk.pbip`.
+5. **Open** `C:\attrition-risk-workforce-planning-main\powerbi\Dunecrest Attrition Risk.pbip`.
 6. Click **Refresh** on the Home ribbon.
 
 > **Extracted somewhere else?** Go to **Home → Transform data → Edit parameters**, set **DataFolder** to your `powerbi\data\` folder (keep the backslash at the end), then click **Apply changes**.
@@ -146,9 +146,9 @@ This reads `data/gold/*.csv` and writes the results to `outputs/`.
 ├── data/gold/                                         Gold-layer tables exported as CSV (model input)
 ├── outputs/                                           Team risk, drivers, model card, forecast (model output)
 ├── powerbi/
-│   ├── Contoso Attrition Risk.pbip                    Open this in Power BI Desktop
-│   ├── Contoso Attrition Risk.Report/                 Report pages (PBIR)
-│   ├── Contoso Attrition Risk.SemanticModel/          Tables and DAX measures (TMDL)
+│   ├── Dunecrest Attrition Risk.pbip                    Open this in Power BI Desktop
+│   ├── Dunecrest Attrition Risk.Report/                 Report pages (PBIR)
+│   ├── Dunecrest Attrition Risk.SemanticModel/          Tables and DAX measures (TMDL)
 │   └── data/                                          CSVs the report reads
 └── docs/images/                                       Charts used in this README
 ```
