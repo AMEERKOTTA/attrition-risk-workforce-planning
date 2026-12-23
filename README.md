@@ -4,7 +4,7 @@
 
 ![Headcount forecast](docs/images/forecast.png)
 
-> All data is synthetic and Dunecrest Transport is a fictional company. The model runs on the gold layer of the [HR Data Platform on Microsoft Fabric](https://github.com/AMEERKOTTA/hr-data-platform-microsoft-fabric). A CSV export of that layer is included, so you can run everything here without Fabric.
+> All data is synthetic and Dunecrest Transport is a fictional company. The model runs on the gold layer of the [HR Data Platform on Microsoft Fabric](https://github.com/AMEERKOTTA/hr-data-platform-microsoft-fabric). A CSV export of that layer is included in `data/gold/`.
 
 ---
 
@@ -115,34 +115,17 @@ The report follows the Dunecrest brand theme, with a synced filter pane (departm
 
 ## 6. How to open the dashboard
 
-You only need **Power BI Desktop**, which is free.
-
-1. **Download the project ZIP from GitHub.**
-2. **Extract** the ZIP first (right-click → **Extract All**). Don't double-click the `.pbip` while it is still inside the ZIP: Windows copies only that one file to a temp folder, and Power BI reports `definition.pbir` as missing. Extract to `C:\`, so you have `C:\attrition-risk-workforce-planning-main\`.
-3. **Install Power BI Desktop** from the Microsoft Store if you don't have it.
-4. **Turn on project files:** go to **File → Options and settings → Options → Preview features**, tick **Power BI Project (.pbip) save option** and **Store reports using enhanced metadata format (PBIR)**, then restart.
-5. **Open** `C:\attrition-risk-workforce-planning-main\powerbi\Dunecrest Attrition Risk.pbip`.
-6. Click **Refresh** on the Home ribbon.
-
-> **Extracted somewhere else?** Go to **Home → Transform data → Edit parameters**, set **DataFolder** to your `powerbi\data\` folder (keep the backslash at the end), then click **Apply changes**.
+Download the project ZIP from GitHub, extract it, and open `powerbi/Dunecrest Attrition Risk.pbip` in Power BI Desktop (free). Then click **Refresh**. If you extracted it somewhere other than `C:\`, point the **DataFolder** parameter (Transform data → Edit parameters) to the `powerbi\data\` folder.
 
 ## 7. How to run the model
 
-**Without Fabric (plain Python):**
-```bash
-pip install pandas scikit-learn
-python tools/run_local.py
-```
-This reads `data/gold/*.csv` and writes the results to `outputs/`.
-
-**In Microsoft Fabric:** run the [HR Data Platform](https://github.com/AMEERKOTTA/hr-data-platform-microsoft-fabric) notebooks first, then import `notebooks/04_attrition_risk_workforce_plan.ipynb` into the same lakehouse and run it. With `SOURCE = "lakehouse"`, it reads and writes Delta tables (`gold_attrition_team_risk`, `gold_attrition_drivers`, `gold_attrition_model_card`, `gold_workforce_forecast`).
+In Microsoft Fabric, run the [HR Data Platform](https://github.com/AMEERKOTTA/hr-data-platform-microsoft-fabric) notebooks first, then import `notebooks/04_attrition_risk_workforce_plan.ipynb` into the same lakehouse and run it. It reads the gold tables and writes the risk and forecast tables back to the lakehouse.
 
 ## 8. Repository structure
 
 ```
 ├── notebooks/04_attrition_risk_workforce_plan.ipynb   Fabric notebook
 ├── src/04_attrition_risk_workforce_plan.py            Same code as plain Python
-├── tools/run_local.py                                 Runs it locally on the CSV exports
 ├── data/gold/                                         Gold-layer tables exported as CSV (model input)
 ├── outputs/                                           Team risk, drivers, model card, forecast (model output)
 ├── powerbi/
